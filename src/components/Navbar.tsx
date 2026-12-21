@@ -31,11 +31,11 @@ export const Navbar: React.FC<NavbarProps> = ({ visible, onNavigate }) => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-        visible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+      className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        visible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
       } ${
         scrolled
-          ? 'border-b border-[#C6A467]/25 bg-[#FAF7F2]/92 backdrop-blur-md shadow-[0_6px_24px_-12px_rgba(47,43,38,0.12)]'
+          ? 'md:border-b md:border-[#C6A467]/25 md:bg-[#FAF7F2]/92 md:backdrop-blur-md md:shadow-[0_6px_24px_-12px_rgba(47,43,38,0.12)]'
           : 'bg-transparent'
       }`}
     >
@@ -44,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({ visible, onNavigate }) => {
         className="mx-auto flex max-w-6xl items-center justify-end px-5 py-3.5 md:justify-center md:px-8"
       >
         {/* Desktop links */}
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="pointer-events-auto hidden items-center gap-8 md:flex">
           {NAV_ITEMS.map((item) => (
             <li key={item.id}>
               <button
@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ visible, onNavigate }) => {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A467]/40 bg-[#FAF7F2]/90 text-[#2F2B26] md:hidden"
+          className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A467]/50 bg-[#FAF7F2]/90 text-[#2F2B26] shadow-sm backdrop-blur-sm md:hidden"
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ visible, onNavigate }) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#C6A467]/25 bg-[#FAF7F2]/98 px-6 pb-6 pt-4 shadow-lg backdrop-blur-md md:hidden">
+        <div className="pointer-events-auto mx-4 rounded-2xl border border-[#C6A467]/30 bg-[#FAF7F2]/98 px-5 pb-5 pt-3 shadow-lg backdrop-blur-md md:hidden">
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
