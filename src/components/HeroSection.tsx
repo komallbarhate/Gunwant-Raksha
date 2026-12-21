@@ -77,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExplore }) =>
 
         <p
           data-hero-reveal
-          className="relative z-10 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52] sm:text-xs"
+          className="relative z-10 max-w-[220px] font-sans text-[10px] font-medium uppercase leading-relaxed tracking-[0.2em] text-[#5E6B52] sm:max-w-none sm:text-xs sm:tracking-[0.3em]"
         >
           {weddingConfig.opening.shubhHeader}
         </p>
