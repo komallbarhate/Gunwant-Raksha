@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#EFE6D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1040" fill="url(#g)"/>
+  <path d="M90 1000 V380 C90 200 230 90 400 90 C570 90 710 200 710 380 V1000" fill="none" stroke="#C6A467" stroke-width="2" opacity="0.55"/>
+  <path d="M118 980 V385 C118 220 245 120 400 120 C555 120 682 220 682 385 V980" fill="none" stroke="#C6A467" stroke-width="1" stroke-dasharray="5 7" opacity="0.45"/>
+  <circle cx="400" cy="400" r="82" fill="none" stroke="#C6A467" stroke-width="1.5" opacity="0.5"/>
+  <path d="M255 720 C275 595 335 545 400 545 C465 545 525 595 545 720" fill="none" stroke="#C6A467" stroke-width="1.5" opacity="0.45"/>
+  <path d="M360 175 Q400 140 440 175 Q400 205 360 175 Z" fill="none" stroke="#C6A467" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="835" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#5E6B52" letter-spacing="2">Portrait Moment 01</text>
+  <text x="400" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#7D8E75" letter-spacing="3">GALLERY PLACEHOLDER</text>
+</svg>

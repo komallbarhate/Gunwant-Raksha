@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#ECE3D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="840" fill="url(#g)"/>
+  <rect x="54" y="54" width="1092" height="732" rx="18" fill="none" stroke="#C6A467" stroke-width="1.8" opacity="0.5"/>
+  <rect x="74" y="74" width="1052" height="692" rx="12" fill="none" stroke="#C6A467" stroke-width="1" stroke-dasharray="6 8" opacity="0.4"/>
+  <circle cx="600" cy="355" r="95" fill="none" stroke="#C6A467" stroke-width="1.4" opacity="0.45"/>
+  <circle cx="600" cy="355" r="55" fill="none" stroke="#C6A467" stroke-width="1" opacity="0.35"/>
+  <path d="M520 355 Q600 285 680 355 Q600 425 520 355 Z" fill="none" stroke="#C6A467" stroke-width="1.2" opacity="0.5"/>
+  <text x="600" y="535" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#5E6B52" letter-spacing="2">Editorial Frame 09</text>
+  <text x="600" y="578" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#7D8E75" letter-spacing="3.5">GALLERY PLACEHOLDER</text>
+</svg>
