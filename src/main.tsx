@@ -13,13 +13,24 @@ import '@fontsource/montserrat/500.css';
 import './index.css';
 import App from './App.tsx';
 
+async function preloadFonts() {
+  if (typeof document === 'undefined' || !document.fonts?.load) return;
+
+  await Promise.race([
+    Promise.allSettled([
+      document.fonts.load('400 1em "Great Vibes"'),
+      document.fonts.load('400 1em "Cormorant Garamond"'),
+      document.fonts.load('italic 400 1em "Cormorant Garamond"'),
+      document.fonts.load('400 1em "Playfair Display"'),
+      document.fonts.load('400 1em "Montserrat"'),
+      document.fonts.load('500 1em "Montserrat"'),
+    ]),
+    new Promise((resolve) => window.setTimeout(resolve, 4000)),
+  ]);
+}
+
 async function bootstrap() {
-  if (typeof document !== 'undefined' && document.fonts?.ready) {
-    await Promise.race([
-      document.fonts.ready,
-      new Promise((resolve) => window.setTimeout(resolve, 1500)),
-    ]);
-  }
+  await preloadFonts();
 
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
