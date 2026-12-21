@@ -67,12 +67,12 @@ export const CoupleSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Aligned Single-Line Two-Portrait Composition */}
-        <div className="mt-14 grid grid-cols-1 items-start gap-12 md:grid-cols-12 md:gap-8">
+        {/* Aligned Single-Line Two-Portrait Composition (side-by-side on mobile & desktop) */}
+        <div className="mt-10 grid grid-cols-11 items-start gap-2 sm:mt-14 sm:grid-cols-12 sm:gap-6 md:gap-8">
           {/* Partner One */}
-          <div className="flex flex-col items-center text-center md:col-span-5">
-            <div className="relative w-full max-w-[290px]">
-              <div className="pointer-events-none absolute -inset-3 rounded-t-full rounded-b-2xl border border-[#C6A467]/50" />
+          <div className="col-span-5 flex flex-col items-center text-center">
+            <div className="relative w-full max-w-[165px] sm:max-w-[290px]">
+              <div className="pointer-events-none absolute -inset-1.5 rounded-t-full rounded-b-xl border border-[#C6A467]/50 sm:-inset-3 sm:rounded-b-2xl" />
               <div
                 data-couple-portrait
                 className="relative overflow-hidden arch-frame border border-[#7D8E75]/35 bg-[#FAF7F2] shadow-[0_18px_45px_-20px_rgba(47,43,38,0.18)]"
@@ -86,30 +86,32 @@ export const CoupleSection: React.FC = () => {
               </div>
             </div>
 
-            <div data-couple-fade className="mt-6 space-y-1.5">
-              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#9F7D43]">
+            <div data-couple-fade className="mt-4 space-y-1 sm:mt-6 sm:space-y-1.5">
+              <p className="font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-[#9F7D43] sm:text-[10px] sm:tracking-[0.26em]">
                 {partnerOne.roleLabel}
               </p>
-              <h3 className="font-serif text-3xl font-normal text-[#2F2B26]">
+              <h3 className="font-serif text-lg font-normal leading-tight text-[#2F2B26] sm:text-3xl">
                 {partnerOne.fullName}
               </h3>
-              <p className="font-sans text-xs text-[#6B6359]">{partnerOne.parentsLine}</p>
+              <p className="font-sans text-[11px] leading-snug text-[#6B6359] sm:text-xs">
+                {partnerOne.parentsLine}
+              </p>
             </div>
           </div>
 
           {/* Center Ornamental Connector */}
           <div
             data-couple-fade
-            className="flex flex-col items-center justify-center md:col-span-2 md:pt-36"
+            className="col-span-1 flex flex-col items-center justify-center pt-16 sm:col-span-2 sm:pt-36"
           >
-            <span className="font-script text-5xl text-[#9F7D43] sm:text-6xl">&amp;</span>
-            <OrnamentalDivider className="mt-2 w-32 md:w-28" />
+            <span className="font-script text-3xl text-[#9F7D43] sm:text-6xl">&amp;</span>
+            <OrnamentalDivider className="mt-1 hidden w-24 sm:mt-2 sm:flex md:w-28" />
           </div>
 
           {/* Partner Two */}
-          <div className="flex flex-col items-center text-center md:col-span-5">
-            <div className="relative w-full max-w-[290px]">
-              <div className="pointer-events-none absolute -inset-3 rounded-t-full rounded-b-2xl border border-[#7D8E75]/45" />
+          <div className="col-span-5 flex flex-col items-center text-center">
+            <div className="relative w-full max-w-[165px] sm:max-w-[290px]">
+              <div className="pointer-events-none absolute -inset-1.5 rounded-t-full rounded-b-xl border border-[#7D8E75]/45 sm:-inset-3 sm:rounded-b-2xl" />
               <div
                 data-couple-portrait
                 className="relative overflow-hidden arch-frame border border-[#C6A467]/40 bg-[#FAF7F2] shadow-[0_18px_45px_-20px_rgba(47,43,38,0.18)]"
@@ -123,14 +125,16 @@ export const CoupleSection: React.FC = () => {
               </div>
             </div>
 
-            <div data-couple-fade className="mt-6 space-y-1.5">
-              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#5E6B52]">
+            <div data-couple-fade className="mt-4 space-y-1 sm:mt-6 sm:space-y-1.5">
+              <p className="font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-[#5E6B52] sm:text-[10px] sm:tracking-[0.26em]">
                 {partnerTwo.roleLabel}
               </p>
-              <h3 className="font-serif text-3xl font-normal text-[#2F2B26]">
+              <h3 className="font-serif text-lg font-normal leading-tight text-[#2F2B26] sm:text-3xl">
                 {partnerTwo.fullName}
               </h3>
-              <p className="font-sans text-xs text-[#6B6359]">{partnerTwo.parentsLine}</p>
+              <p className="font-sans text-[11px] leading-snug text-[#6B6359] sm:text-xs">
+                {partnerTwo.parentsLine}
+              </p>
             </div>
           </div>
         </div>

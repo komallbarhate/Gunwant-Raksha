@@ -115,16 +115,16 @@ export const CountdownSection: React.FC = () => {
         </p>
         <OrnamentalDivider className="mx-auto my-7 w-52" />
 
-        {/* Unique Orbital Mandala Dials */}
+        {/* Unique Orbital Mandala Dials — 4-across single row on mobile & desktop */}
         <div className="relative mx-auto mt-10 max-w-3xl">
-          {/* Connecting gold thread on desktop */}
+          {/* Connecting gold thread */}
           <div
-            className="pointer-events-none absolute left-14 right-14 top-1/2 hidden h-px -translate-y-1/2 gold-hairline sm:block"
+            className="pointer-events-none absolute left-8 right-8 top-1/2 h-px -translate-y-1/2 gold-hairline sm:left-14 sm:right-14"
             aria-hidden="true"
           />
 
           <div
-            className="relative z-10 grid grid-cols-2 place-items-center gap-6 sm:grid-cols-4 sm:gap-8"
+            className="relative z-10 grid grid-cols-4 place-items-center gap-2 sm:gap-8"
             aria-live="polite"
           >
             {units.map((unit) => {
@@ -133,7 +133,7 @@ export const CountdownSection: React.FC = () => {
                 <div
                   key={unit.label}
                   data-countdown-unit
-                  className="relative flex h-36 w-36 flex-col items-center justify-center rounded-full bg-[#FAF7F2] shadow-[0_14px_38px_-18px_rgba(94,107,82,0.25)] sm:h-40 sm:w-40"
+                  className="relative flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full bg-[#FAF7F2] shadow-[0_14px_38px_-18px_rgba(94,107,82,0.25)] sm:h-40 sm:w-40"
                 >
                   {/* Orbital Progress SVG */}
                   <svg
@@ -174,11 +174,11 @@ export const CountdownSection: React.FC = () => {
                   </svg>
 
                   {/* Inner Ivory Medallion */}
-                  <div className="relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#C6A467]/30 bg-[#F3EDE2]/70 sm:h-28 sm:w-28">
-                    <span className="font-serif text-3xl font-normal tabular-nums leading-none text-[#2F2B26] sm:text-4xl">
+                  <div className="relative z-10 flex h-[54px] w-[54px] flex-col items-center justify-center rounded-full border border-[#C6A467]/30 bg-[#F3EDE2]/70 sm:h-28 sm:w-28">
+                    <span className="font-serif text-xl font-normal tabular-nums leading-none text-[#2F2B26] sm:text-4xl">
                       {unit.value}
                     </span>
-                    <span className="mt-1.5 font-sans text-[9px] font-medium uppercase tracking-[0.26em] text-[#5E6B52]">
+                    <span className="mt-1 font-sans text-[7px] font-medium uppercase tracking-[0.14em] text-[#5E6B52] sm:mt-1.5 sm:text-[9px] sm:tracking-[0.26em]">
                       {unit.label}
                     </span>
                   </div>

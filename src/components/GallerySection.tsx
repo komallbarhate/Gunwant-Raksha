@@ -58,8 +58,8 @@ export const GallerySection: React.FC = () => {
           <OrnamentalDivider className="mx-auto mt-6 w-56" />
         </div>
 
-        {/* Asymmetric Masonry Columns Layout */}
-        <div className="mt-14 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+        {/* Asymmetric Masonry Columns Layout (2 columns on mobile, 3 on desktop) */}
+        <div className="mt-10 columns-2 gap-3 space-y-3 sm:mt-14 sm:gap-5 sm:space-y-5 lg:columns-3">
           {items.map((item, idx) => (
             <button
               key={item.id}

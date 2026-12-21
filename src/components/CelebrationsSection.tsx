@@ -120,18 +120,20 @@ export const CelebrationsSection: React.FC = () => {
                   }`}
                 >
                   {/* Illustration + Subtitle */}
-                  <div className="flex flex-col items-center justify-center text-center md:col-span-4">
-                    <span
-                      className={`inline-block rounded-full px-3.5 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.22em] ${theme.badge}`}
-                    >
-                      Celebration 0{idx + 1}
-                    </span>
-                    <div className="my-5 flex h-32 w-32 items-center justify-center rounded-full border border-[#C6A467]/35 bg-[#FAF7F2]/80 shadow-inner animate-sway">
-                      <EventIllustration kind={event.palette} className="h-24 w-24" />
+                  <div className="flex flex-row items-center gap-4 text-left md:col-span-4 md:flex-col md:justify-center md:text-center">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-[#C6A467]/35 bg-[#FAF7F2]/80 shadow-inner animate-sway md:my-5 md:h-32 md:w-32">
+                      <EventIllustration kind={event.palette} className="h-14 w-14 md:h-24 md:w-24" />
                     </div>
-                    <p className={`font-script text-2xl sm:text-3xl ${theme.accentText}`}>
-                      {event.subtitle}
-                    </p>
+                    <div>
+                      <span
+                        className={`inline-block rounded-full px-3 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.2em] ${theme.badge}`}
+                      >
+                        Celebration 0{idx + 1}
+                      </span>
+                      <p className={`mt-1.5 font-script text-2xl sm:text-3xl ${theme.accentText}`}>
+                        {event.subtitle}
+                      </p>
+                    </div>
                   </div>
 
                   {/* Event Details */}
@@ -143,7 +145,7 @@ export const CelebrationsSection: React.FC = () => {
                       {event.description}
                     </p>
 
-                    <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#C6A467]/25 pt-6 sm:grid-cols-2">
+                    <dl className="mt-5 grid grid-cols-2 gap-3.5 border-t border-[#C6A467]/25 pt-5 sm:mt-6 sm:gap-4 sm:pt-6">
                       <div className="flex items-start gap-3">
                         <Calendar className={`mt-0.5 h-4 w-4 shrink-0 ${theme.accentText}`} aria-hidden="true" />
                         <div>
