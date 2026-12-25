@@ -11,7 +11,7 @@ interface JharokhaArchProps {
  */
 export const JharokhaArch: React.FC<JharokhaArchProps> = ({
   className = 'w-full h-full',
-  strokeColor = '#C6A467',
+  strokeColor = '#B8863B',
 }) => {
   return (
     <svg

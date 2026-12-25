@@ -22,36 +22,36 @@ export const AmbientBackground: React.FC<AmbientBackgroundProps> = ({ active = t
       style={{ contain: 'layout style paint' }}
       aria-hidden="true"
     >
-      {/* Champagne gold silk wash */}
+      {/* Warm antique brass silk wash */}
       <div
         className={`absolute -left-24 -top-24 h-[520px] w-[520px] rounded-full ${
           reducedMotion ? '' : 'animate-silk-a'
         }`}
         style={{
           background:
-            'radial-gradient(circle, rgba(228,207,163,0.42) 0%, rgba(228,207,163,0.12) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(230,200,138,0.42) 0%, rgba(230,200,138,0.12) 45%, transparent 72%)',
         }}
       />
 
-      {/* Soft blush silk wash */}
+      {/* Terracotta rose-petal silk wash */}
       <div
         className={`absolute -right-24 top-1/4 h-[560px] w-[560px] rounded-full ${
           reducedMotion ? '' : 'animate-silk-b'
         }`}
         style={{
           background:
-            'radial-gradient(circle, rgba(234,213,206,0.45) 0%, rgba(234,213,206,0.14) 48%, transparent 74%)',
+            'radial-gradient(circle, rgba(244,215,205,0.52) 0%, rgba(244,215,205,0.16) 48%, transparent 74%)',
         }}
       />
 
-      {/* Sage botanical mist wash */}
+      {/* Deep mehndi-leaf mist wash */}
       <div
         className={`absolute -bottom-32 left-1/4 h-[540px] w-[540px] rounded-full ${
           reducedMotion ? '' : 'animate-silk-a'
         }`}
         style={{
           background:
-            'radial-gradient(circle, rgba(220,227,214,0.48) 0%, rgba(220,227,214,0.14) 48%, transparent 74%)',
+            'radial-gradient(circle, rgba(210,224,213,0.44) 0%, rgba(210,224,213,0.12) 48%, transparent 74%)',
         }}
       />
 

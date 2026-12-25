@@ -8,8 +8,8 @@ interface OrnamentalDividerProps {
 
 export const OrnamentalDivider: React.FC<OrnamentalDividerProps> = ({
   className = 'w-full max-w-xs mx-auto',
-  color = '#C6A467',
-  leafColor = '#7D8E75',
+  color = '#B8863B',
+  leafColor = '#3E5C48',
 }) => {
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">

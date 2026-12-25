@@ -8,8 +8,8 @@ interface MandalaCrestProps {
 
 export const MandalaCrest: React.FC<MandalaCrestProps> = ({
   className = 'w-20 h-20',
-  color = '#C6A467',
-  accentColor = '#7D8E75',
+  color = '#B8863B',
+  accentColor = '#3E5C48',
 }) => {
   const petals = Array.from({ length: 12 }, (_, i) => i * 30);
 

@@ -55,7 +55,7 @@ export const ClosingFooter: React.FC = () => {
 
         <p
           data-footer-reveal
-          className="font-serif text-xl italic leading-relaxed text-[#2F2B26] sm:text-2xl"
+          className="font-serif text-xl italic leading-relaxed text-[#2C1B18] sm:text-2xl"
         >
           {weddingConfig.closing.message}
         </p>
@@ -65,12 +65,12 @@ export const ClosingFooter: React.FC = () => {
         </div>
 
         <div data-footer-reveal>
-          <p className="font-script text-3xl text-[#9F7D43]">{weddingConfig.closing.signOff}</p>
-          <h2 className="mt-2 font-serif text-3xl font-normal tracking-wide text-[#2F2B26] sm:text-4xl">
+          <p className="font-script text-3xl text-[#9E3428]">{weddingConfig.closing.signOff}</p>
+          <h2 className="mt-2 font-serif text-3xl font-normal tracking-wide text-[#2C1B18] sm:text-4xl">
             {weddingConfig.couple.partnerOne.firstName} &amp;{' '}
             {weddingConfig.couple.partnerTwo.firstName}
           </h2>
-          <p className="mt-2 font-sans text-xs uppercase tracking-[0.26em] text-[#5E6B52]">
+          <p className="mt-2 font-sans text-xs uppercase tracking-[0.26em] text-[#3E5C48]">
             {weddingConfig.dates.celebrationRange}
           </p>
         </div>

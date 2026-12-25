@@ -10,8 +10,8 @@ interface BotanicalCornerProps {
 export const BotanicalCorner: React.FC<BotanicalCornerProps> = ({
   className = 'w-28 h-28 md:w-36 md:h-36',
   variant = 'top-left',
-  color = '#7D8E75',
-  goldColor = '#C6A467',
+  color = '#3E5C48',
+  goldColor = '#B8863B',
 }) => {
   const transformMap: Record<NonNullable<BotanicalCornerProps['variant']>, string> = {
     'top-left': '',

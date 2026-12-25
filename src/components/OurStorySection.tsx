@@ -55,10 +55,10 @@ export const OurStorySection: React.FC = () => {
     >
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#3E5C48]">
             {weddingConfig.story.eyebrow}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2F2B26] sm:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2C1B18] sm:text-5xl">
             {weddingConfig.story.heading}
           </h2>
           <OrnamentalDivider className="mx-auto mt-6 w-56" />
@@ -92,18 +92,18 @@ export const OurStorySection: React.FC = () => {
 
                   {/* Editorial Content Column */}
                   <div
-                    className={`rounded-2xl border border-[#C6A467]/30 bg-[#F3EDE2]/60 p-6 sm:p-8 ${
+                    className={`rounded-2xl border border-[#B8863B]/35 bg-[#F7EFE6]/75 p-6 sm:p-8 ${
                       isEven ? 'md:col-start-1 md:text-right' : 'md:col-start-2 md:text-left'
                     }`}
                   >
-                    <span className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#9F7D43]">
+                    <span className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#9E3428]">
                       Chapter 0{index + 1}
                       {milestone.date ? ` • ${milestone.date}` : ''}
                     </span>
-                    <h3 className="mt-2 font-serif text-2xl font-normal text-[#2F2B26] sm:text-3xl">
+                    <h3 className="mt-2 font-serif text-2xl font-normal text-[#2C1B18] sm:text-3xl">
                       {milestone.heading}
                     </h3>
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-[#6B6359]">
+                    <p className="mt-3 font-sans text-sm leading-relaxed text-[#6B4C43]">
                       {milestone.description}
                     </p>
                   </div>

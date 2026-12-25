@@ -150,27 +150,27 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
           <MandalaCrest className="mb-4 h-16 w-16 sm:h-20 sm:w-20" />
         </div>
 
-        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-[#5E6B52]">
+        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-[#3E5C48]">
           {weddingConfig.opening.shubhHeader}
         </p>
 
-        <p className="mt-3 font-script text-3xl text-[#9F7D43] sm:text-4xl">
+        <p className="mt-3 font-script text-3xl text-[#9E3428] sm:text-4xl">
           {weddingConfig.opening.invitationTitle}
         </p>
 
         <div className="mt-5 space-y-1">
-          <h1 className="font-serif text-4xl font-normal tracking-wide text-[#2F2B26] sm:text-5xl">
+          <h1 className="font-serif text-4xl font-normal tracking-wide text-[#2C1B18] sm:text-5xl">
             {weddingConfig.couple.partnerOne.firstName}
           </h1>
-          <span className="block font-script text-3xl text-[#7D8E75] sm:text-4xl">&amp;</span>
-          <h1 className="font-serif text-4xl font-normal tracking-wide text-[#2F2B26] sm:text-5xl">
+          <span className="block font-script text-3xl text-[#B8863B] sm:text-4xl">&amp;</span>
+          <h1 className="font-serif text-4xl font-normal tracking-wide text-[#2C1B18] sm:text-5xl">
             {weddingConfig.couple.partnerTwo.firstName}
           </h1>
         </div>
 
         <OrnamentalDivider className="my-6 w-52 sm:w-64" />
 
-        <p className="font-serif text-lg tracking-[0.14em] text-[#5E6B52] uppercase sm:text-xl">
+        <p className="font-serif text-lg tracking-[0.14em] text-[#3E5C48] uppercase sm:text-xl">
           {weddingConfig.dates.celebrationRange}
         </p>
 
@@ -178,11 +178,11 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
           type="button"
           onClick={handleOpen}
           disabled={isOpening}
-          className="group relative mt-8 inline-flex items-center gap-3 rounded-full border border-[#C6A467] bg-[#F3EDE2] px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[#2F2B26] shadow-sm transition-all duration-300 hover:bg-[#5E6B52] hover:border-[#5E6B52] hover:text-[#FAF7F2] active:scale-[0.96]"
+          className="group relative mt-8 inline-flex items-center gap-3 rounded-full border border-[#9E3428] bg-[#9E3428] px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[#FDFBF7] shadow-sm transition-all duration-300 hover:bg-[#7D261C] hover:border-[#7D261C] active:scale-[0.96]"
         >
-          <span className="h-2 w-2 rounded-full bg-[#C6A467] transition-colors group-hover:bg-[#FAF7F2]" />
+          <span className="h-2 w-2 rounded-full bg-[#E6C88A]" />
           {weddingConfig.opening.openButtonLabel}
-          <span className="h-2 w-2 rounded-full bg-[#C6A467] transition-colors group-hover:bg-[#FAF7F2]" />
+          <span className="h-2 w-2 rounded-full bg-[#E6C88A]" />
         </button>
 
         <p className="mt-4 font-sans text-[11px] tracking-widest text-[#6B6359]">

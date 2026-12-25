@@ -6,30 +6,32 @@
   --font-script: "Great Vibes", cursive;
   --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
 
-  --color-ivory: #FAF7F2;
-  --color-cream: #F3EDE2;
-  --color-parchment: #EBE2D3;
-  --color-sage: #7D8E75;
-  --color-sage-soft: #DCE3D6;
-  --color-olive: #5E6B52;
-  --color-gold: #C6A467;
-  --color-gold-light: #E4CFA3;
-  --color-gold-deep: #9F7D43;
-  --color-blush: #EAD5CE;
-  --color-espresso: #2F2B26;
-  --color-muted: #6B6359;
+  --color-ivory: #FDFBF7;
+  --color-cream: #F7EFE6;
+  --color-parchment: #EFE3D4;
+  --color-sage: #3E5C48;
+  --color-sage-soft: #E2ECE4;
+  --color-olive: #2F4838;
+  --color-gold: #B8863B;
+  --color-gold-light: #E6C88A;
+  --color-gold-deep: #8C6223;
+  --color-sindoor: #9E3428;
+  --color-blush: #F4DFD9;
+  --color-espresso: #2C1B18;
+  --color-muted: #6B4C43;
 }
 
 :root {
   color-scheme: light;
-  --bg-ivory: #FAF7F2;
-  --bg-cream: #F3EDE2;
-  --ink-primary: #2F2B26;
-  --ink-secondary: #6B6359;
-  --accent-sage: #7D8E75;
-  --accent-olive: #5E6B52;
-  --accent-gold: #C6A467;
-  --accent-blush: #EAD5CE;
+  --bg-ivory: #FDFBF7;
+  --bg-cream: #F7EFE6;
+  --ink-primary: #2C1B18;
+  --ink-secondary: #6B4C43;
+  --accent-sage: #3E5C48;
+  --accent-olive: #2F4838;
+  --accent-gold: #B8863B;
+  --accent-sindoor: #9E3428;
+  --accent-blush: #F4DFD9;
 }
 
 html {
@@ -47,20 +49,20 @@ body {
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* Subtle paper grain overlay for tactile luxury editorial feel */
+/* Subtle cotton-paper grain */
 .paper-grain {
-  background-image: radial-gradient(rgba(198, 164, 103, 0.05) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(184, 134, 59, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 
-/* Fine hairline gold gradient divider */
+/* Fine hairline antique brass gradient divider */
 .gold-hairline {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(198, 164, 103, 0.55) 25%,
-    rgba(198, 164, 103, 0.9) 50%,
-    rgba(198, 164, 103, 0.55) 75%,
+    rgba(184, 134, 59, 0.55) 25%,
+    rgba(184, 134, 59, 0.95) 50%,
+    rgba(184, 134, 59, 0.55) 75%,
     transparent 100%
   );
 }
@@ -72,7 +74,7 @@ body {
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #9F7D43;
+  outline: 2px solid #9E3428;
   outline-offset: 3px;
 }
 
@@ -116,7 +118,7 @@ body {
   will-change: transform;
 }
 
-/* Luminous silk-wash background drift (no expensive blur filters, pure radial gradient transform) */
+/* Warm silk-wash background drift */
 @keyframes silk-drift-a {
   0%, 100% {
     transform: translate3d(-4%, -3%, 0) scale(1);
@@ -149,7 +151,7 @@ body {
   will-change: transform, opacity;
 }
 
-/* Floating petals keyframe (transform & opacity only for 60fps mobile) */
+/* Floating petals keyframe (transform & opacity only) */
 @keyframes petal-drift {
   0% {
     transform: translate3d(0, -8vh, 0) rotate(0deg);

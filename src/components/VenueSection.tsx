@@ -46,10 +46,10 @@ export const VenueSection: React.FC = () => {
     >
       <div className="mx-auto max-w-5xl">
         <div data-venue-reveal className="text-center">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#3E5C48]">
             {venue.eyebrow}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2F2B26] sm:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2C1B18] sm:text-5xl">
             Where We Gather
           </h2>
           <OrnamentalDivider className="mx-auto mt-6 w-56" />
@@ -59,15 +59,15 @@ export const VenueSection: React.FC = () => {
           {/* Venue Details */}
           <div
             data-venue-reveal
-            className="flex flex-col items-center justify-center rounded-t-[3.5rem] rounded-b-2xl border border-[#C6A467]/45 bg-[#F3EDE2]/65 p-8 text-center md:col-span-5"
+            className="flex flex-col items-center justify-center rounded-t-[3.5rem] rounded-b-2xl border border-[#B8863B]/45 bg-[#F7EFE6]/75 p-8 text-center md:col-span-5"
           >
             <EventIllustration kind="venue" className="h-28 w-36" />
-            <h3 className="mt-4 font-serif text-2xl font-normal text-[#2F2B26] sm:text-3xl">
+            <h3 className="mt-4 font-serif text-2xl font-normal text-[#2C1B18] sm:text-3xl">
               {venue.name}
             </h3>
-            <p className="mt-3 font-sans text-sm text-[#6B6359]">{venue.addressLine1}</p>
-            <p className="font-sans text-sm text-[#6B6359]">{venue.addressLine2}</p>
-            <p className="mt-4 border-t border-[#C6A467]/25 pt-4 font-sans text-xs leading-relaxed text-[#6B6359]">
+            <p className="mt-3 font-sans text-sm text-[#6B4C43]">{venue.addressLine1}</p>
+            <p className="font-sans text-sm text-[#6B4C43]">{venue.addressLine2}</p>
+            <p className="mt-4 border-t border-[#B8863B]/25 pt-4 font-sans text-xs leading-relaxed text-[#6B4C43]">
               {venue.arrivalNote}
             </p>
 
@@ -76,7 +76,7 @@ export const VenueSection: React.FC = () => {
                 href={venue.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#5E6B52] bg-[#5E6B52] px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#FAF7F2] transition-colors hover:bg-[#49553F]"
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#9E3428] bg-[#9E3428] px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#FDFBF7] transition-colors hover:bg-[#7D261C]"
               >
                 <span>Get Directions</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

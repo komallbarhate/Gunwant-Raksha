@@ -41,19 +41,19 @@ export const GallerySection: React.FC = () => {
     <section
       id="gallery"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F3EDE2]/60 px-5 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-[#F7EFE6]/70 px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#3E5C48]">
             Captured Moments
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2F2B26] sm:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2C1B18] sm:text-5xl">
             Our Gallery
           </h2>
-          <p className="mt-3 font-sans text-xs tracking-wider text-[#6B6359]">
+          <p className="mt-3 font-sans text-xs tracking-wider text-[#6B4C43]">
             Tap any frame to view full-screen • Replace placeholders in{' '}
-            <code className="rounded bg-[#FAF7F2] px-1.5 py-0.5 text-[#5E6B52]">/public/images/</code>
+            <code className="rounded bg-[#FDFBF7] px-1.5 py-0.5 text-[#3E5C48]">/public/images/</code>
           </p>
           <OrnamentalDivider className="mx-auto mt-6 w-56" />
         </div>

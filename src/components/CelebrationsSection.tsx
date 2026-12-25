@@ -20,31 +20,31 @@ const PALETTE_STYLES: Record<
   }
 > = {
   haldi: {
-    surface: 'bg-[#FBF5E2]/85',
-    border: 'border-[#E9B949]/55',
-    badge: 'bg-[#F7E6B5] text-[#8C5A14]',
-    accentText: 'text-[#9F6818]',
+    surface: 'bg-[#FFF7E2]/90',
+    border: 'border-[#D99B26]/55',
+    badge: 'bg-[#FDE8B4] text-[#8A4F0B]',
+    accentText: 'text-[#A66110]',
     frameRadius: 'rounded-tl-[3.5rem] rounded-br-[3.5rem] rounded-tr-2xl rounded-bl-2xl',
   },
   mehendi: {
-    surface: 'bg-[#EFF3EC]/90',
-    border: 'border-[#7D8E75]/50',
-    badge: 'bg-[#DCE3D6] text-[#45543B]',
-    accentText: 'text-[#5E6B52]',
+    surface: 'bg-[#EEF4EE]/92',
+    border: 'border-[#3E5C48]/45',
+    badge: 'bg-[#D7E6D9] text-[#2B4433]',
+    accentText: 'text-[#3E5C48]',
     frameRadius: 'rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-tl-2xl rounded-br-2xl',
   },
   sangeet: {
-    surface: 'bg-[#F7EFEA]/90',
-    border: 'border-[#D5A79D]/55',
-    badge: 'bg-[#EAD5CE] text-[#7A4B42]',
-    accentText: 'text-[#9F7D43]',
+    surface: 'bg-[#FBEEEA]/92',
+    border: 'border-[#B85D52]/50',
+    badge: 'bg-[#F5D6CE] text-[#7D2B22]',
+    accentText: 'text-[#9E3428]',
     frameRadius: 'rounded-t-[3.5rem] rounded-b-2xl',
   },
   ceremony: {
-    surface: 'bg-[#FAF7F2]/95',
-    border: 'border-[#C6A467]/60',
-    badge: 'bg-[#F3EDE2] text-[#7D602E]',
-    accentText: 'text-[#9F7D43]',
+    surface: 'bg-[#FDFBF7]/96',
+    border: 'border-[#B8863B]/60',
+    badge: 'bg-[#F5E7CE] text-[#7A541C]',
+    accentText: 'text-[#9E3428]',
     frameRadius: 'rounded-t-[4rem] rounded-b-2xl',
   },
 };
@@ -80,17 +80,17 @@ export const CelebrationsSection: React.FC = () => {
     <section
       id="celebrations"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F3EDE2]/55 px-5 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-[#F7EFE6]/70 px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#3E5C48]">
             The Celebrations
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2F2B26] sm:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2C1B18] sm:text-5xl">
             Four Sacred &amp; Joyful Gatherings
           </h2>
-          <p className="mt-4 font-serif text-lg italic text-[#6B6359]">
+          <p className="mt-4 font-serif text-lg italic text-[#6B4C43]">
             {weddingConfig.dates.celebrationRange} • Per-event timings &amp; venues to be announced
           </p>
           <OrnamentalDivider className="mx-auto mt-6 w-56" />

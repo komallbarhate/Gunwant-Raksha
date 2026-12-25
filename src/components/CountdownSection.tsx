@@ -77,25 +77,25 @@ export const CountdownSection: React.FC = () => {
       label: 'Days',
       value: String(remaining.days).padStart(2, '0'),
       progress: Math.min(1, remaining.days / 365),
-      ringColor: '#C6A467',
+      ringColor: '#9E3428',
     },
     {
       label: 'Hours',
       value: String(remaining.hours).padStart(2, '0'),
       progress: remaining.hours / 24,
-      ringColor: '#7D8E75',
+      ringColor: '#3E5C48',
     },
     {
       label: 'Minutes',
       value: String(remaining.minutes).padStart(2, '0'),
       progress: remaining.minutes / 60,
-      ringColor: '#C6A467',
+      ringColor: '#B8863B',
     },
     {
       label: 'Seconds',
       value: String(remaining.seconds).padStart(2, '0'),
       progress: remaining.seconds / 60,
-      ringColor: '#9F7D43',
+      ringColor: '#9E3428',
     },
   ];
 
@@ -107,10 +107,10 @@ export const CountdownSection: React.FC = () => {
     >
       <div className="mx-auto max-w-4xl text-center">
         <MandalaCrest className="mx-auto mb-4 h-12 w-12 opacity-85" />
-        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
+        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#3E5C48]">
           {weddingConfig.dates.countdownLabel}
         </p>
-        <p className="mt-3 font-serif text-2xl italic text-[#2F2B26] sm:text-4xl">
+        <p className="mt-3 font-serif text-2xl italic text-[#2C1B18] sm:text-4xl">
           {weddingConfig.dates.countdownLine}
         </p>
         <OrnamentalDivider className="mx-auto my-7 w-52" />

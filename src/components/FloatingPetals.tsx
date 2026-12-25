@@ -17,7 +17,7 @@ interface PetalSpec {
   fill: string;
 }
 
-const PETAL_COLORS = ['#EAD5CE', '#E4CFA3', '#DCE3D6', '#F4DFC8', '#D5A79D'];
+const PETAL_COLORS = ['#E8B4A8', '#E6C88A', '#D69A8E', '#C9D8CC', '#F2C79B'];
 
 export const FloatingPetals: React.FC<FloatingPetalsProps> = ({ active = true }) => {
   const reducedMotion = usePrefersReducedMotion();
