@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { weddingConfig } from '../config/weddingConfig';
-import { MOTION, usePrefersReducedMotion } from '../styles/motion';
+import { usePrefersReducedMotion } from '../styles/motion';
 import { BotanicalCorner } from './ornaments/BotanicalCorner';
 import { MandalaCrest } from './ornaments/MandalaCrest';
 import { OrnamentalDivider } from './ornaments/OrnamentalDivider';
@@ -17,6 +17,8 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
   const leftDoorRef = useRef<HTMLDivElement>(null);
   const rightDoorRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const crestRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
   const handleOpen = () => {
@@ -30,35 +32,60 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
     }
 
     const tl = gsap.timeline({
+      defaults: { force3D: true },
       onComplete: () => {
         setIsGone(true);
-        onOpened();
       },
     });
 
-    tl.to(cardRef.current, {
-      scale: 0.96,
-      opacity: 0,
-      duration: 0.45,
-      ease: MOTION.ease.smooth,
+    // 1. Crest rotates & golden aura blooms on tap
+    tl.to(crestRef.current, {
+      rotate: 90,
+      scale: 1.15,
+      duration: 0.48,
+      ease: 'power2.out',
     })
+      .to(
+        glowRef.current,
+        {
+          scale: 1.5,
+          opacity: 0.85,
+          duration: 0.5,
+          ease: 'power2.out',
+        },
+        '<'
+      )
+      // 2. Card lifts and dissolves smoothly
+      .to(
+        cardRef.current,
+        {
+          y: -18,
+          scale: 0.94,
+          opacity: 0,
+          duration: 0.5,
+          ease: 'power3.inOut',
+        },
+        '-=0.18'
+      )
+      // 3. Trigger Hero reveal right as the architectural doors part
+      .call(onOpened, undefined, '-=0.12')
       .to(
         [leftDoorRef.current, rightDoorRef.current],
         {
-          xPercent: (i) => (i === 0 ? -100 : 100),
-          duration: MOTION.duration.opening,
-          ease: MOTION.ease.reveal,
+          xPercent: (i) => (i === 0 ? -104 : 104),
+          duration: 1.15,
+          ease: 'expo.inOut',
         },
-        '-=0.15'
+        '<'
       )
       .to(
         overlayRef.current,
         {
           opacity: 0,
-          duration: 0.35,
-          ease: MOTION.ease.smooth,
+          duration: 0.3,
+          ease: 'power2.out',
         },
-        '-=0.35'
+        '-=0.25'
       );
   };
 
@@ -70,22 +97,33 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
       role="dialog"
       aria-modal="true"
       aria-label="Wedding Invitation Cover"
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#FAF7F2]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-transparent"
     >
       {/* Double-door architectural panels that part on click */}
       <div
         ref={leftDoorRef}
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 border-r border-[#C6A467]/35 bg-[#FAF7F2] paper-grain"
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 border-r border-[#C6A467]/45 bg-[#FAF7F2] paper-grain will-change-transform"
       />
       <div
         ref={rightDoorRef}
-        className="pointer-events-none absolute inset-y-0 right-0 w-1/2 border-l border-[#C6A467]/35 bg-[#FAF7F2] paper-grain"
+        className="pointer-events-none absolute inset-y-0 right-0 w-1/2 border-l border-[#C6A467]/45 bg-[#FAF7F2] paper-grain will-change-transform"
+      />
+
+      {/* Luminous gold aura behind card */}
+      <div
+        ref={glowRef}
+        className="pointer-events-none absolute h-80 w-80 rounded-full opacity-40 will-change-transform"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(228,207,163,0.65) 0%, rgba(234,213,206,0.25) 45%, transparent 72%)',
+        }}
+        aria-hidden="true"
       />
 
       {/* Physical invitation card centerpiece */}
       <div
         ref={cardRef}
-        className="relative z-10 mx-4 flex w-full max-w-xl flex-col items-center rounded-t-[10rem] rounded-b-2xl border border-[#C6A467]/50 bg-[#FAF7F2]/95 px-6 py-12 text-center shadow-[0_24px_70px_-20px_rgba(94,107,82,0.18)] sm:px-12 sm:py-14"
+        className="relative z-10 mx-4 flex w-full max-w-xl flex-col items-center rounded-t-[10rem] rounded-b-2xl border border-[#C6A467]/50 bg-[#FAF7F2]/95 px-6 py-12 text-center shadow-[0_24px_70px_-20px_rgba(94,107,82,0.18)] will-change-transform sm:px-12 sm:py-14"
       >
         {/* Inner hairline frame */}
         <div className="pointer-events-none absolute inset-3 rounded-t-[9.2rem] rounded-b-xl border border-[#7D8E75]/30" />
@@ -108,7 +146,9 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
           className="pointer-events-none absolute bottom-2 right-2 h-20 w-20 opacity-80 sm:h-24 sm:w-24"
         />
 
-        <MandalaCrest className="mb-4 h-16 w-16 sm:h-20 sm:w-20" />
+        <div ref={crestRef} className="will-change-transform">
+          <MandalaCrest className="mb-4 h-16 w-16 sm:h-20 sm:w-20" />
+        </div>
 
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-[#5E6B52]">
           {weddingConfig.opening.shubhHeader}
@@ -138,7 +178,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onOpened }
           type="button"
           onClick={handleOpen}
           disabled={isOpening}
-          className="group relative mt-8 inline-flex items-center gap-3 rounded-full border border-[#C6A467] bg-[#F3EDE2] px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[#2F2B26] shadow-sm transition-all duration-300 hover:bg-[#5E6B52] hover:border-[#5E6B52] hover:text-[#FAF7F2] active:scale-[0.98]"
+          className="group relative mt-8 inline-flex items-center gap-3 rounded-full border border-[#C6A467] bg-[#F3EDE2] px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[#2F2B26] shadow-sm transition-all duration-300 hover:bg-[#5E6B52] hover:border-[#5E6B52] hover:text-[#FAF7F2] active:scale-[0.96]"
         >
           <span className="h-2 w-2 rounded-full bg-[#C6A467] transition-colors group-hover:bg-[#FAF7F2]" />
           {weddingConfig.opening.openButtonLabel}

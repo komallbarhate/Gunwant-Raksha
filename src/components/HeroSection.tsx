@@ -72,7 +72,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExplore }) =>
         <JharokhaArch className="pointer-events-none absolute inset-0 h-full w-full" />
 
         <div data-hero-reveal className="relative z-10">
-          <MandalaCrest className="mx-auto mb-5 h-16 w-16 sm:h-20 sm:w-20" />
+          <MandalaCrest className="mx-auto mb-5 h-16 w-16 animate-mandala-slow sm:h-20 sm:w-20" />
         </div>
 
         <p

@@ -88,10 +88,12 @@ body {
 
 .animate-sway {
   animation: gentle-sway 7s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-sway-slow {
   animation: gentle-sway 10s ease-in-out infinite reverse;
+  will-change: transform;
 }
 
 /* Slow ambient mandala rotation */
@@ -106,10 +108,12 @@ body {
 
 .animate-mandala-slow {
   animation: mandala-spin 95s linear infinite;
+  will-change: transform;
 }
 
 .animate-mandala-reverse {
   animation: mandala-spin 125s linear infinite reverse;
+  will-change: transform;
 }
 
 /* Luminous silk-wash background drift (no expensive blur filters, pure radial gradient transform) */
@@ -137,10 +141,12 @@ body {
 
 .animate-silk-a {
   animation: silk-drift-a 16s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 .animate-silk-b {
   animation: silk-drift-b 20s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Floating petals keyframe (transform & opacity only for 60fps mobile) */

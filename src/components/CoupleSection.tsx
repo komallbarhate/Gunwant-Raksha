@@ -29,12 +29,14 @@ export const CoupleSection: React.FC = () => {
       });
 
       gsap.from('[data-couple-portrait]', {
-        clipPath: 'inset(18% 0% 0% 0% round 9999px 9999px 1rem 1rem)',
-        scale: 1.06,
+        y: 28,
+        scale: 0.94,
         opacity: 0,
         duration: MOTION.duration.slow,
-        stagger: 0.18,
+        stagger: 0.16,
         ease: MOTION.ease.reveal,
+        force3D: true,
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: MOTION.scrollStart,
