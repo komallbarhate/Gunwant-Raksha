@@ -17,20 +17,20 @@ interface PetalSpec {
   fill: string;
 }
 
-const PETAL_COLORS = ['#EAD5CE', '#E4CFA3', '#DCE3D6', '#F4DFC8', '#D5A79D'];
+const PETAL_COLORS = ['#D9536F', '#E7C888', '#F2B5C2', '#C2284B'];
 
 export const FloatingPetals: React.FC<FloatingPetalsProps> = ({ active = true }) => {
   const reducedMotion = usePrefersReducedMotion();
 
   const petals = useMemo<PetalSpec[]>(() => {
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const count = isMobile ? 10 : 16;
+    const count = isMobile ? 8 : 14;
 
     return Array.from({ length: count }, (_, i) => ({
       id: i,
       kind: i % 3 === 0 ? 'spark' : 'petal',
       left: `${(i * 100) / count + ((i * 7) % 5)}%`,
-      size: i % 3 === 0 ? 7 + (i % 3) * 2 : 11 + (i % 4) * 3,
+      size: i % 3 === 0 ? 7 + (i % 3) * 2 : 10 + (i % 4) * 3,
       duration: `${13 + (i % 5) * 2.5}s`,
       delay: `${-(i * 1.9)}s`,
       driftX: `${(i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 14)}px`,
@@ -68,13 +68,13 @@ export const FloatingPetals: React.FC<FloatingPetalsProps> = ({ active = true })
             <path
               d="M12 2 C17 6, 19 14, 12 22 C5 14, 7 6, 12 2 Z"
               fill={p.fill}
-              fillOpacity="0.72"
+              fillOpacity="0.65"
             />
           ) : (
             <path
               d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"
-              fill="#C6A467"
-              fillOpacity="0.55"
+              fill="#D4AF63"
+              fillOpacity="0.6"
             />
           )}
         </svg>

@@ -1,15 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronDown } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { MOTION, usePrefersReducedMotion } from '../styles/motion';
-import { BotanicalCorner } from './ornaments/BotanicalCorner';
-import { JharokhaArch } from './ornaments/JharokhaArch';
-import { MandalaCrest } from './ornaments/MandalaCrest';
-import { OrnamentalDivider } from './ornaments/OrnamentalDivider';
-
-gsap.registerPlugin(ScrollTrigger);
+import { TornPaperEdge } from './ornaments/TornPaperEdge';
 
 interface HeroSectionProps {
   ready: boolean;
@@ -25,23 +19,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExplore }) =>
 
     const ctx = gsap.context(() => {
       gsap.from('[data-hero-reveal]', {
-        y: 30,
+        y: 26,
         opacity: 0,
-        duration: MOTION.duration.slow,
-        stagger: MOTION.stagger.editorial,
+        duration: MOTION.duration.base,
+        stagger: 0.12,
         ease: MOTION.ease.editorial,
+        force3D: true,
         clearProps: 'transform',
-      });
-
-      gsap.to('[data-hero-parallax]', {
-        y: 48,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
       });
     }, sectionRef);
 
@@ -52,75 +36,55 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready, onExplore }) =>
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-transparent px-4 pb-16 pt-24 paper-grain sm:px-8"
+      className="relative overflow-hidden bg-gradient-to-b from-[#8A1633] via-[#9A1B3A] to-[#8A1633] text-center text-white"
     >
-      {/* Subtle botanical corners */}
-      <BotanicalCorner
-        variant="top-left"
-        className="pointer-events-none absolute -left-2 top-10 h-32 w-32 opacity-75 animate-sway sm:left-4 sm:h-44 sm:w-44"
-      />
-      <BotanicalCorner
-        variant="top-right"
-        className="pointer-events-none absolute -right-2 top-10 h-32 w-32 opacity-75 animate-sway-slow sm:right-4 sm:h-44 sm:w-44"
-      />
-
-      {/* Editorial Jharokha Arch Backdrop */}
+      {/* Subtle lace / floral top border */}
       <div
-        data-hero-parallax
-        className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-10 py-16 text-center sm:px-16 sm:py-20"
-      >
-        <JharokhaArch className="pointer-events-none absolute inset-0 h-full w-full" />
+        className="pointer-events-none h-4 w-full opacity-25"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 12px 0, #FFFFFF 7px, transparent 8px)',
+          backgroundSize: '24px 14px',
+        }}
+        aria-hidden="true"
+      />
 
-        <div data-hero-reveal className="relative z-10">
-          <MandalaCrest className="mx-auto mb-5 h-16 w-16 animate-mandala-slow sm:h-20 sm:w-20" />
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center px-6 pb-14 pt-12 sm:pb-20 sm:pt-16">
+        <div
+          data-hero-reveal
+          className="font-serif text-7xl font-semibold tracking-tight gold-foil-text drop-shadow-[0_6px_18px_rgba(0,0,0,0.28)] sm:text-8xl"
+        >
+          {weddingConfig.couple.monogram}
         </div>
 
         <p
           data-hero-reveal
-          className="relative z-10 max-w-[220px] font-sans text-[10px] font-medium uppercase leading-relaxed tracking-[0.2em] text-[#5E6B52] sm:max-w-none sm:text-xs sm:tracking-[0.3em]"
+          className="mt-5 font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-[#F5DFAD] sm:text-xs"
         >
-          {weddingConfig.opening.shubhHeader}
-        </p>
-
-        <div data-hero-reveal className="relative z-10 mt-6 space-y-2">
-          <h1 className="font-serif text-[2.15rem] font-normal leading-[1.1] tracking-wide text-[#2F2B26] sm:text-6xl md:text-7xl">
-            {weddingConfig.couple.partnerOne.firstName}
-          </h1>
-          <span className="block font-script text-3xl text-[#9F7D43] sm:text-5xl">and</span>
-          <h1 className="font-serif text-[2.15rem] font-normal leading-[1.1] tracking-wide text-[#2F2B26] sm:text-6xl md:text-7xl">
-            {weddingConfig.couple.partnerTwo.firstName}
-          </h1>
-        </div>
-
-        <div data-hero-reveal className="relative z-10 w-full">
-          <OrnamentalDivider className="my-7 w-44 sm:w-72" />
-        </div>
-
-        <p
-          data-hero-reveal
-          className="relative z-10 font-display text-lg tracking-[0.14em] text-[#5E6B52] uppercase sm:text-2xl sm:tracking-[0.16em]"
-        >
-          {weddingConfig.dates.celebrationRange}
+          {weddingConfig.couple.headerEyebrow}
         </p>
 
         <p
           data-hero-reveal
-          className="relative z-10 mt-4 max-w-[250px] font-serif text-base italic leading-relaxed text-[#6B6359] sm:max-w-md sm:text-xl"
+          className="mt-2 font-serif text-2xl italic leading-snug text-white sm:text-3xl"
         >
           {weddingConfig.couple.tagline}
         </p>
 
-        <div data-hero-reveal className="relative z-10 mt-8 sm:mt-9">
+        <div data-hero-reveal className="mt-7">
           <button
             type="button"
             onClick={onExplore}
-            className="inline-flex items-center gap-2 rounded-full border border-[#7D8E75]/50 bg-[#F3EDE2]/90 px-5 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#5E6B52] transition-all duration-300 hover:border-[#5E6B52] hover:bg-[#5E6B52] hover:text-[#FAF7F2] sm:px-6 sm:py-3 sm:text-[11px] sm:tracking-[0.22em]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E7C888]/60 bg-white/10 px-5 py-2 font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#FCEAD0] transition-colors hover:bg-white/20"
           >
-            <span>Explore the Celebration</span>
-            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            <span>Scratch Below To Reveal Date</span>
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
+
+      {/* Torn paper transition into white Scratch Pad section */}
+      <TornPaperEdge fill="#FFFFFF" />
     </section>
   );
 };

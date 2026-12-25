@@ -1,52 +1,98 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
 import { type EventPaletteKey, weddingConfig } from '../config/weddingConfig';
 import { MOTION, usePrefersReducedMotion } from '../styles/motion';
-import { EventIllustration } from './ornaments/EventIllustration';
-import { OrnamentalDivider } from './ornaments/OrnamentalDivider';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PALETTE_STYLES: Record<
-  EventPaletteKey,
-  {
-    surface: string;
-    border: string;
-    badge: string;
-    accentText: string;
-    frameRadius: string;
+const EventArtwork: React.FC<{ kind: EventPaletteKey }> = ({ kind }) => {
+  if (kind === 'mehendi') {
+    return (
+      <svg viewBox="0 0 180 140" className="h-32 w-40 sm:h-40 sm:w-48" aria-hidden="true">
+        {/* Festive Mehendi courtyard arch & cushions */}
+        <path
+          d="M25 125 V48 C25 24, 58 14, 90 14 C122 14, 155 24, 155 48 V125"
+          fill="#FAF4F0"
+          stroke="#D4AF63"
+          strokeWidth="1.6"
+        />
+        <ellipse cx="90" cy="118" rx="52" ry="8" fill="#DCE3D6" />
+        {/* Bride & friends silhouette */}
+        <circle cx="90" cy="64" r="11" fill="#F2C8B8" />
+        <path d="M72 114 L82 76 H98 L108 114 Z" fill="#9A1B3A" opacity="0.88" />
+        <circle cx="55" cy="76" r="8" fill="#F2C8B8" />
+        <path d="M43 114 L49 85 H61 L67 114 Z" fill="#7D8E75" />
+        <circle cx="125" cy="76" r="8" fill="#F2C8B8" />
+        <path d="M113 114 L119 85 H131 L137 114 Z" fill="#E9B949" />
+      </svg>
+    );
   }
-> = {
-  haldi: {
-    surface: 'bg-[#FBF5E2]/85',
-    border: 'border-[#E9B949]/55',
-    badge: 'bg-[#F7E6B5] text-[#8C5A14]',
-    accentText: 'text-[#9F6818]',
-    frameRadius: 'rounded-tl-[3.5rem] rounded-br-[3.5rem] rounded-tr-2xl rounded-bl-2xl',
-  },
-  mehendi: {
-    surface: 'bg-[#EFF3EC]/90',
-    border: 'border-[#7D8E75]/50',
-    badge: 'bg-[#DCE3D6] text-[#45543B]',
-    accentText: 'text-[#5E6B52]',
-    frameRadius: 'rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-tl-2xl rounded-br-2xl',
-  },
-  sangeet: {
-    surface: 'bg-[#F7EFEA]/90',
-    border: 'border-[#D5A79D]/55',
-    badge: 'bg-[#EAD5CE] text-[#7A4B42]',
-    accentText: 'text-[#9F7D43]',
-    frameRadius: 'rounded-t-[3.5rem] rounded-b-2xl',
-  },
-  ceremony: {
-    surface: 'bg-[#FAF7F2]/95',
-    border: 'border-[#C6A467]/60',
-    badge: 'bg-[#F3EDE2] text-[#7D602E]',
-    accentText: 'text-[#9F7D43]',
-    frameRadius: 'rounded-t-[4rem] rounded-b-2xl',
-  },
+
+  if (kind === 'haldi') {
+    return (
+      <svg viewBox="0 0 180 140" className="h-32 w-40 sm:h-40 sm:w-48" aria-hidden="true">
+        {/* Marigold drape & wooden swing/seating */}
+        <rect x="34" y="24" width="112" height="92" rx="8" fill="#FFF9E6" stroke="#E9B949" strokeWidth="1.4" />
+        <path d="M34 38 Q90 60 146 38" stroke="#E59822" strokeWidth="2.5" strokeDasharray="4 4" fill="none" />
+        {[46, 68, 90, 112, 134].map((x) => (
+          <circle key={x} cx={x} cy={46} r="5.5" fill="#F2B705" stroke="#D97706" strokeWidth="0.8" />
+        ))}
+        {/* Brass urli & cushions */}
+        <rect x="52" y="96" width="76" height="14" rx="4" fill="#D4AF63" opacity="0.45" />
+        <rect x="58" y="88" width="18" height="10" rx="3" fill="#9A1B3A" opacity="0.8" />
+        <rect x="104" y="88" width="18" height="10" rx="3" fill="#E9B949" />
+      </svg>
+    );
+  }
+
+  if (kind === 'sangeet') {
+    return (
+      <svg viewBox="0 0 180 140" className="h-32 w-40 sm:h-40 sm:w-48" aria-hidden="true">
+        {/* Floral arch + couple dancing */}
+        <path
+          d="M36 122 V56 C36 28, 62 18, 90 18 C118 18, 144 28, 144 56 V122"
+          fill="none"
+          stroke="#D4AF63"
+          strokeWidth="2.2"
+        />
+        {[42, 58, 74, 90, 106, 122, 138].map((x, i) => (
+          <circle
+            key={x}
+            cx={x}
+            cy={24 + Math.abs(3 - i) * 6}
+            r="5"
+            fill={i % 2 === 0 ? '#9A1B3A' : '#F2B5C2'}
+          />
+        ))}
+        {/* Couple */}
+        <circle cx="75" cy="64" r="9" fill="#F2C8B8" />
+        <path d="M58 118 L68 74 H82 L94 118 Z" fill="#D4AF63" opacity="0.85" />
+        <circle cx="106" cy="60" r="9" fill="#F2C8B8" />
+        <path d="M96 118 L99 71 H114 L118 118 Z" fill="#1F2A44" />
+      </svg>
+    );
+  }
+
+  // Phere — Bride & Groom walking hand-in-hand in crimson & ivory (matching Image 5)
+  return (
+    <svg viewBox="0 0 180 140" className="h-32 w-40 sm:h-40 sm:w-48" aria-hidden="true">
+      {/* Hanging floral strings */}
+      <line x1="48" y1="10" x2="48" y2="54" stroke="#E9B949" strokeWidth="1.2" strokeDasharray="3 3" />
+      <line x1="132" y1="10" x2="132" y2="54" stroke="#E9B949" strokeWidth="1.2" strokeDasharray="3 3" />
+      {/* Bride in red saree */}
+      <circle cx="74" cy="46" r="9" fill="#2A1E22" />
+      <path d="M62 116 L68 58 H82 L92 116 Z" fill="#C2183B" />
+      <path d="M66 60 L86 96" stroke="#F5D99B" strokeWidth="1.8" />
+      {/* Groom in ivory & red stole */}
+      <circle cx="106" cy="42" r="9" fill="#2A1E22" />
+      <path d="M96 116 L98 54 H114 L116 116 Z" fill="#F4EDE6" stroke="#D4AF63" strokeWidth="1" />
+      <path d="M99 56 L116 98" stroke="#C2183B" strokeWidth="5" strokeLinecap="round" />
+      {/* Sacred kalash */}
+      <circle cx="38" cy="112" r="7" fill="#D4AF63" />
+      <circle cx="142" cy="112" r="7" fill="#D4AF63" />
+    </svg>
+  );
 };
 
 export const CelebrationsSection: React.FC = () => {
@@ -57,15 +103,15 @@ export const CelebrationsSection: React.FC = () => {
     if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-event-chapter]').forEach((el) => {
-        gsap.from(el, {
-          y: 36,
-          scale: 0.98,
+      gsap.utils.toArray<HTMLElement>('[data-event-row]').forEach((row) => {
+        gsap.from(row, {
+          y: 30,
           opacity: 0,
           duration: MOTION.duration.base,
           ease: MOTION.ease.editorial,
+          force3D: true,
           scrollTrigger: {
-            trigger: el,
+            trigger: row,
             start: MOTION.scrollStart,
             once: true,
           },
@@ -76,119 +122,86 @@ export const CelebrationsSection: React.FC = () => {
     return () => ctx.revert();
   }, [reducedMotion]);
 
+  const garlands = Array.from({ length: 18 }, (_, i) => i);
+
   return (
     <section
       id="celebrations"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F3EDE2]/55 px-5 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-white pb-16 pt-2 sm:pb-24"
     >
-      <div className="mx-auto max-w-5xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
-            The Celebrations
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal text-[#2F2B26] sm:text-5xl">
-            Four Sacred &amp; Joyful Gatherings
+      {/* Hanging Marigold Garlands matching Reference Image 4 */}
+      <div className="pointer-events-none relative mx-auto mb-8 max-w-4xl overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 800 120" className="w-full">
+          <path d="M0,10 Q400,115 800,10" fill="none" stroke="#E59822" strokeWidth="2" opacity="0.5" />
+          <path d="M0,0 Q200,90 400,35 Q600,90 800,0" fill="none" stroke="#F59E0B" strokeWidth="1.5" opacity="0.45" />
+          {garlands.map((idx) => {
+            const t = idx / 17;
+            const x = t * 800;
+            const y = 10 + 4 * 95 * t * (1 - t);
+            return (
+              <g key={idx}>
+                <circle cx={x} cy={y} r="10" fill="#FBBF24" />
+                <circle cx={x} cy={y} r="6" fill="#F59E0B" />
+                <circle cx={x} cy={y} r="2.5" fill="#D97706" />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <div className="text-center">
+          <p className="font-serif text-sm italic text-[#6E5D63]">You are invited to our</p>
+          <h2 className="mt-1 font-serif text-2xl font-normal uppercase tracking-[0.22em] text-[#2A1E22] sm:text-3xl">
+            CELEBRATIONS
           </h2>
-          <p className="mt-4 font-serif text-lg italic text-[#6B6359]">
-            {weddingConfig.dates.celebrationRange} • Per-event timings &amp; venues to be announced
-          </p>
-          <OrnamentalDivider className="mx-auto mt-6 w-56" />
+          <div className="mx-auto mt-3 h-px w-20 bg-[#D4AF63]/60" />
         </div>
 
-        {/* Layered Editorial Event Chapters */}
-        <div className="mt-16 space-y-12 sm:space-y-16">
+        {/* Alternating Editorial Event Rows matching Reference Images 4 & 5 */}
+        <div className="mt-12 space-y-14 sm:mt-16 sm:space-y-16">
           {weddingConfig.events.map((event, idx) => {
-            const theme = PALETTE_STYLES[event.palette];
-            const reversed = idx % 2 === 1;
-
+            const isReversed = idx % 2 === 1;
             return (
               <article
                 key={event.id}
-                data-event-chapter
-                className={`relative border ${theme.border} ${theme.surface} ${theme.frameRadius} p-6 shadow-[0_20px_55px_-28px_rgba(47,43,38,0.18)] sm:p-10 md:p-12`}
+                data-event-row
+                className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12 sm:gap-8"
               >
-                {/* Inner delicate dashed border */}
                 <div
-                  className={`pointer-events-none absolute inset-2.5 border border-dashed ${theme.border} opacity-50 ${theme.frameRadius}`}
-                  aria-hidden="true"
-                />
-
-                <div
-                  className={`relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12 ${
-                    reversed ? 'md:[&>*:first-child]:order-2' : ''
+                  className={`flex justify-center sm:col-span-5 ${
+                    isReversed ? 'sm:order-2' : 'sm:order-1'
                   }`}
                 >
-                  {/* Illustration + Subtitle */}
-                  <div className="flex flex-row items-center gap-4 text-left md:col-span-4 md:flex-col md:justify-center md:text-center">
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-[#C6A467]/35 bg-[#FAF7F2]/80 shadow-inner animate-sway md:my-5 md:h-32 md:w-32">
-                      <EventIllustration kind={event.palette} className="h-14 w-14 md:h-24 md:w-24" />
-                    </div>
-                    <div>
-                      <span
-                        className={`inline-block rounded-full px-3 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.2em] ${theme.badge}`}
-                      >
-                        Celebration 0{idx + 1}
-                      </span>
-                      <p className={`mt-1.5 font-script text-2xl sm:text-3xl ${theme.accentText}`}>
-                        {event.subtitle}
-                      </p>
-                    </div>
+                  <div className="animate-sway">
+                    <EventArtwork kind={event.palette} />
                   </div>
+                </div>
 
-                  {/* Event Details */}
-                  <div className="md:col-span-8">
-                    <h3 className="font-serif text-3xl font-normal text-[#2F2B26] sm:text-4xl">
-                      {event.name}
-                    </h3>
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-[#6B6359]">
-                      {event.description}
+                <div
+                  className={`text-center sm:col-span-7 sm:text-left ${
+                    isReversed ? 'sm:order-1 sm:text-right' : 'sm:order-2'
+                  }`}
+                >
+                  <h3 className="font-serif text-2xl font-medium tracking-[0.12em] text-[#9A1B3A] sm:text-3xl">
+                    {event.name}
+                  </h3>
+                  <p className="mt-2 font-serif text-base text-[#2A1E22] sm:text-lg">
+                    {event.date}
+                  </p>
+                  <p className="font-sans text-xs text-[#6E5D63]">{event.time}</p>
+
+                  <div className="mt-3">
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9A1B3A]">
+                      VENUE
                     </p>
-
-                    <dl className="mt-5 grid grid-cols-2 gap-3.5 border-t border-[#C6A467]/25 pt-5 sm:mt-6 sm:gap-4 sm:pt-6">
-                      <div className="flex items-start gap-3">
-                        <Calendar className={`mt-0.5 h-4 w-4 shrink-0 ${theme.accentText}`} aria-hidden="true" />
-                        <div>
-                          <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B6359]">
-                            Date
-                          </dt>
-                          <dd className="mt-0.5 font-serif text-lg text-[#2F2B26]">{event.date}</dd>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <Clock className={`mt-0.5 h-4 w-4 shrink-0 ${theme.accentText}`} aria-hidden="true" />
-                        <div>
-                          <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B6359]">
-                            Time
-                          </dt>
-                          <dd className="mt-0.5 font-serif text-lg text-[#2F2B26]">{event.time}</dd>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${theme.accentText}`} aria-hidden="true" />
-                        <div>
-                          <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B6359]">
-                            Venue
-                          </dt>
-                          <dd className="mt-0.5 font-serif text-lg text-[#2F2B26]">{event.venue}</dd>
-                          <dd className="font-sans text-xs text-[#6B6359]">{event.venueAddress}</dd>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <Sparkles className={`mt-0.5 h-4 w-4 shrink-0 ${theme.accentText}`} aria-hidden="true" />
-                        <div>
-                          <dt className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B6359]">
-                            Dress Code
-                          </dt>
-                          <dd className="mt-0.5 font-sans text-xs leading-relaxed text-[#2F2B26]">
-                            {event.dressCode}
-                          </dd>
-                        </div>
-                      </div>
-                    </dl>
+                    <p className="mt-0.5 font-serif text-base font-medium text-[#2A1E22]">
+                      {event.venue}
+                    </p>
+                    <p className="font-sans text-xs leading-relaxed text-[#6E5D63]">
+                      {event.venueAddress}
+                    </p>
                   </div>
                 </div>
               </article>
