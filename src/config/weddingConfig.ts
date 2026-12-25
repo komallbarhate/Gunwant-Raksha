@@ -50,37 +50,38 @@ export const weddingConfig = {
    * ------------------------------------------------------------------------ */
   couple: {
     partnerOne: {
-      firstName: '[Partner One]',
-      fullName: '[Partner One Full Name]',
-      parentsLine: '[Parents / Family Details — Optional]',
-      roleLabel: 'Bride / Groom',
+      firstName: 'Gunwant',
+      fullName: 'Gunwant Narkhede',
+      parentsLine: 'Son of Shri Mahesh Narkhede',
+      roleLabel: 'Groom',
       portraitSrc: 'images/partner-1.svg',
-      portraitAlt: 'Portrait placeholder for Partner One',
+      portraitAlt: 'Portrait of Gunwant Narkhede',
     },
     partnerTwo: {
-      firstName: '[Partner Two]',
-      fullName: '[Partner Two Full Name]',
-      parentsLine: '[Parents / Family Details — Optional]',
-      roleLabel: 'Groom / Bride',
+      firstName: 'Raksha',
+      fullName: 'Raksha Barhate',
+      parentsLine: 'Daughter of Shri Pankaj Barhate',
+      roleLabel: 'Bride',
       portraitSrc: 'images/partner-2.svg',
-      portraitAlt: 'Portrait placeholder for Partner Two',
+      portraitAlt: 'Portrait of Raksha Barhate',
     },
-    monogram: 'A & B', // Update with your initials, e.g. "R & A"
+    monogram: 'G & R',
     tagline: 'Together with our families, we joyfully invite you to celebrate our union.',
     introMessage:
-      'Placeholder introduction message: Replace this note with a warm welcome to your family and friends—sharing your gratitude as two families come together in celebration.',
+      'With the blessings of our families, we warmly invite you to join us in Jalgaon as we celebrate our love, laughter, and the beginning of forever.',
   },
 
   /* --------------------------------------------------------------------------
    * 2. DATES & COUNTDOWN TARGET
    * ------------------------------------------------------------------------ */
   dates: {
-    celebrationRange: '26–27 March 2027',
+    celebrationRange: '1–3 April 2027',
+    countdownLabel: 'Counting Down To 3 April 2027',
     /**
      * ISO-8601 date string for the live countdown timer.
-     * Currently set to 27 March 2027 at 11:00 AM IST (+05:30).
+     * Set to 3 April 2027 at 11:00 AM IST (+05:30).
      */
-    countdownTarget: '2027-03-27T11:00:00+05:30',
+    countdownTarget: '2027-04-03T11:00:00+05:30',
     countdownLine: 'Every moment brings us closer to forever.',
     rsvpDeadline: 'To be announced',
   },
@@ -119,7 +120,7 @@ export const weddingConfig = {
       {
         id: 'forever-starts-here',
         heading: 'Forever Starts Here',
-        date: '26–27 March 2027',
+        date: '3 April 2027',
         description:
           'Placeholder milestone: A few words about stepping into this new life together surrounded by the love and blessings of everyone dear to you.',
       },
@@ -127,43 +128,43 @@ export const weddingConfig = {
   },
 
   /* --------------------------------------------------------------------------
-   * 5. CELEBRATIONS (4 Events — Per-event dates remain "To be announced")
+   * 5. CELEBRATIONS (4 Events)
    * ------------------------------------------------------------------------ */
   events: [
-    {
-      id: 'haldi',
-      name: 'Haldi',
-      subtitle: 'Sunlit Blessings & Marigolds',
-      date: 'To be announced',
-      time: 'To be announced',
-      venue: 'Venue to be announced',
-      venueAddress: 'Address to be announced',
-      dressCode: 'Shades of turmeric yellow, ivory & floral prints',
-      description:
-        'A joyful morning ritual of sacred turmeric, rose petals, and warm laughter as family and friends bless the couple.',
-      palette: 'haldi',
-    },
     {
       id: 'mehendi',
       name: 'Mehendi',
       subtitle: 'Botanical Courtyard & Henna',
-      date: 'To be announced',
+      date: '1 April 2027',
       time: 'To be announced',
-      venue: 'Venue to be announced',
-      venueAddress: 'Address to be announced',
+      venue: 'Home Residence',
+      venueAddress: '44 AMRUT, Ravindra Nagar, near Swami Samarth Kendra, Jalgaon',
       dressCode: 'Sage green, pistachio, or pastel botanicals',
       description:
         'An afternoon amidst lush greens, intricate henna artistry, folk melodies, and unhurried conversations.',
       palette: 'mehendi',
     },
     {
+      id: 'haldi',
+      name: 'Haldi',
+      subtitle: 'Sunlit Blessings & Marigolds',
+      date: '2 April 2027',
+      time: 'To be announced',
+      venue: 'Hotel Crazy Home',
+      venueAddress: 'Ganpati Nagar, near Akashwani Chowk, N.H. No. 6, Jalgaon - 425001',
+      dressCode: 'Shades of turmeric yellow, ivory & floral prints',
+      description:
+        'A joyful morning ritual of sacred turmeric, rose petals, and warm laughter as family and friends bless the couple.',
+      palette: 'haldi',
+    },
+    {
       id: 'sangeet',
       name: 'Sangeet',
       subtitle: 'An Evening of Music & Dance',
-      date: 'To be announced',
+      date: '2 April 2027',
       time: 'To be announced',
-      venue: 'Venue to be announced',
-      venueAddress: 'Address to be announced',
+      venue: 'Hotel Crazy Home',
+      venueAddress: 'Ganpati Nagar, near Akashwani Chowk, N.H. No. 6, Jalgaon - 425001',
       dressCode: 'Champagne gold, muted blush & festive Indian couture',
       description:
         'Under a canopy of warm lights—choreographed family performances, dhol beats, and celebration long into the night.',
@@ -173,10 +174,10 @@ export const weddingConfig = {
       id: 'wedding-ceremony',
       name: 'Wedding Ceremony',
       subtitle: 'The Sacred Vows & Pheras',
-      date: 'To be announced',
+      date: '3 April 2027',
       time: 'To be announced',
-      venue: 'Venue to be announced',
-      venueAddress: 'Address to be announced',
+      venue: 'Hotel Crazy Home',
+      venueAddress: 'Ganpati Nagar, near Akashwani Chowk, N.H. No. 6, Jalgaon - 425001',
       dressCode: 'Traditional Indian formal in ivory, gold & heritage hues',
       description:
         'Beneath a floral mandap, surrounded by loved ones, we take the seven sacred vows to begin our forever.',
@@ -265,20 +266,14 @@ export const weddingConfig = {
    * ------------------------------------------------------------------------ */
   venue: {
     eyebrow: 'The Venue',
-    name: 'Venue Name to be Announced',
-    addressLine1: 'Street & Estate Address to be Announced',
-    addressLine2: 'City, State, PIN Code to be Announced',
-    arrivalNote: 'Hospitality, check-in, and shuttle details will be updated here once finalized.',
-    /**
-     * Optional Google Maps Embed URL (e.g. "https://www.google.com/maps/embed?pb=...")
-     * Leave empty ("") to display the bespoke venue map placeholder frame.
-     */
-    mapEmbedUrl: '',
-    /**
-     * Google Maps Directions link (e.g. "https://maps.google.com/?q=...")
-     * Leave empty ("") while venue is TBD.
-     */
-    directionsUrl: '',
+    name: 'Hotel Crazy Home',
+    addressLine1: 'Ganpati Nagar, near Akashwani Chowk',
+    addressLine2: 'N.H. No. 6, Jalgaon - 425001',
+    arrivalNote:
+      'Venue for Haldi, Sangeet & Wedding Ceremony. Mehendi will be hosted at 44 AMRUT, Ravindra Nagar, near Swami Samarth Kendra, Jalgaon.',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=20.9963617,75.5640059&z=16&output=embed',
+    directionsUrl:
+      'https://www.google.com/maps/place/Hotel+Crazy+home+And+Resort/@20.9963617,75.5640059,649m/data=!3m2!1e3!4b1!4m9!3m8!1s0x3bd90fad4e940a6f:0x6326c8da813bdc9d!5m2!4m1!1i2!8m2!3d20.9963617!4d75.5640059!16s%2Fg%2F11cn94pnl_!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
   },
 
   /* --------------------------------------------------------------------------
@@ -309,6 +304,6 @@ export const weddingConfig = {
 
   share: {
     whatsappText:
-      'You are warmly invited to our wedding celebrations on 26–27 March 2027! View our invitation:',
+      'You are warmly invited to the wedding celebrations of Gunwant & Raksha on 1–3 April 2027! View our invitation:',
   },
 } as const;

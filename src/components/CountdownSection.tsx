@@ -108,7 +108,7 @@ export const CountdownSection: React.FC = () => {
       <div className="mx-auto max-w-4xl text-center">
         <MandalaCrest className="mx-auto mb-4 h-12 w-12 opacity-85" />
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-[#5E6B52]">
-          Counting Down To 27 March 2027
+          {weddingConfig.dates.countdownLabel}
         </p>
         <p className="mt-3 font-serif text-2xl italic text-[#2F2B26] sm:text-4xl">
           {weddingConfig.dates.countdownLine}
